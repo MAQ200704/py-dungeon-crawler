@@ -1,8 +1,7 @@
-from .save import load_game, save_game
-
 from __future__ import annotations
 
 from dataclasses import dataclass
+
 
 from .combat import enemy_intent_text, player_attack, player_guard
 from .models import Item, Player, Room
@@ -165,10 +164,14 @@ def handle_command(state: GameState, raw: str) -> tuple[str, bool]:
         return msg, False
 
     if verb == "save":
-       target = save_game(state)
-       return f"Saved game to {target}.", False
+        from .save import save_game
+
+        target = save_game(state)
+        return f"Saved game to {target}.", False
 
     if verb == "load":
+        from .save import load_game
+
         try:
             loaded = load_game()
         except FileNotFoundError:
@@ -178,6 +181,8 @@ def handle_command(state: GameState, raw: str) -> tuple[str, bool]:
         state.won = loaded.won
         state.lost = loaded.lost
         return "Loaded savegame.json." + describe_room(state), False
+ 
+
 
 
     return f"Unknown command '{verb}'. Type 'help'.", False
