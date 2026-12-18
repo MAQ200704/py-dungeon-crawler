@@ -11,6 +11,20 @@ class Item:
     power: int = 0
     description: str = ""
 
+@dataclass
+class Enemy:
+    id: str
+    name: str
+    hp: int
+    max_hp: int
+    attack: int
+    intent: str = "attack"  # "attack" | "heavy"
+    description: str = ""
+
+    def is_alive(self) -> bool:
+        return self.hp > 0
+
+
 
 @dataclass
 class Room:
@@ -20,7 +34,9 @@ class Room:
     exits: dict[str, str] = field(default_factory=dict)
     locked_exits: dict[str, str] = field(default_factory=dict)  # direction -> key_id
     items: list[Item] = field(default_factory=list)
+    enemy: Enemy | None = None
     visited: bool = False
+
 
 
 @dataclass

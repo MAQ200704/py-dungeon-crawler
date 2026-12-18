@@ -1,6 +1,6 @@
 from __future__ import annotations
+from .models import Enemy, Item, Room
 
-from .models import Item, Room
 
 
 def build_world() -> dict[str, Room]:
@@ -25,6 +25,17 @@ def build_world() -> dict[str, Room]:
         description="Restores 12 HP.",
     )
 
+    goblin = Enemy(
+        id="goblin_guard",
+        name="Goblin Guard",
+        hp=18,
+        max_hp=18,
+        attack=4,
+        intent="attack",
+        description="A wiry goblin blocking the north door.",
+    )
+
+
     rooms = {
         "entrance": Room(
             id="entrance",
@@ -47,6 +58,7 @@ def build_world() -> dict[str, Room]:
             exits={"south": "entrance"},
             locked_exits={"north": "rusty_key"},
             items=[short_sword],
+            enemy=goblin,
         ),
         "vault": Room(
             id="vault",
