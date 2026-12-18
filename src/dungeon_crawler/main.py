@@ -8,7 +8,7 @@ def run() -> None:
     print("Dungeon Crawler (type 'help' for commands)")
     print(describe_room(state))
 
-    while not state.won:
+    while not state.won and not state.lost:
         try:
             raw = input("\n> ")
         except (EOFError, KeyboardInterrupt):
@@ -20,6 +20,6 @@ def run() -> None:
         if should_quit:
             break
 
-
 if __name__ == "__main__":
     run()
+
