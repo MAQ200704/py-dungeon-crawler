@@ -1,3 +1,5 @@
+from .save import load_game, save_game
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -60,7 +62,7 @@ def handle_command(state: GameState, raw: str) -> tuple[str, bool]:
     if verb in {"h", "help"}:
         return (
             "Commands: look, go <dir>, take <item>, inv, equip <item>, "
-            "use <item>, attack, guard, stats, quit",
+            "use <item>, attack, guard, stats, quit, save, load",
             False,
         )
 
@@ -161,5 +163,21 @@ def handle_command(state: GameState, raw: str) -> tuple[str, bool]:
             state.lost = True
             msg += "\nYou fell in the dungeon. Game Over."
         return msg, False
+
+    if verb == "save":
+       target = save_game(state)
+       return f"Saved game to {target}.", False
+
+    if verb == "load":
+        try:
+            loaded = load_game()
+        except FileNotFoundError:
+            return "No savegame.json found.", False
+        state.player = loaded.player
+        state.rooms = loaded.rooms
+        state.won = loaded.won
+        state.lost = loaded.lost
+        return "Loaded savegame.json." + describe_room(state), False
+
 
     return f"Unknown command '{verb}'. Type 'help'.", False
