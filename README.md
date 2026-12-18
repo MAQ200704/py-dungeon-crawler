@@ -42,5 +42,3 @@ python -m dungeon_crawler.main
 pip install pytest
 python -m pytest
 ```
-python -m pytest
-```
